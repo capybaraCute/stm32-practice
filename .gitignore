@@ -1,0 +1,28 @@
+# STM32CubeIDE
+Debug/
+Release/
+*.launch
+.settings/
+.metadata/
+
+# Build outputs
+build/
+*.o
+*.d
+*.su
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
