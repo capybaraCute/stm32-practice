@@ -21,7 +21,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "board.h"
+#include "app_main.h"
+#include "log.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -94,7 +96,8 @@ int main(void)
   MX_I2C1_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-
+  Board_Init();
+  App_MainInit();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -102,7 +105,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+	//App_MainLoop();
+	LOG_INFO("APP","Good.");
+	HAL_Delay(1000);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
