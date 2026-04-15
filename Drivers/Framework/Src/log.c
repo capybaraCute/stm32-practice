@@ -3,6 +3,7 @@
 
 static log_level_t s_level = LOG_LEVEL_DEBUG;
 static log_output_fn_t s_output_fn = 0;
+static void* s_ctx;
 
 static const char *log_level_to_str(log_level_t level){
     switch (level) {
@@ -20,7 +21,7 @@ static void out_str(const char *s){
     if ((s_output_fn != 0) && (s != 0)){
         size_t len = strlen(s);
         if (len > 0U){
-            s_output_fn(s, (uint16_t)len);
+            s_output_fn(s_ctx, s, (uint16_t)len);
         }
     }
 }
@@ -83,8 +84,24 @@ static void i32_to_dec_str(int32_t value, char *buf){
     }
 }
 
+void u32_to_hex_str(uint32_t value, char *buf) {
+    const char hex_chars[] = "0123456789ABCDEF";
+    int i;
 
-void LOG_Init(log_output_fn_t output_fn){
+    buf[0] = '0';
+    buf[1] = 'x';
+
+    for (i = 0; i < 8; i++) {
+        int shift = (7 - i) * 4;
+        buf[2 + i] = hex_chars[(value >> shift) & 0xF];
+    }
+
+    buf[10] = '\0';
+}
+
+
+void LOG_Init(void* ctx, log_output_fn_t output_fn){
+	s_ctx = ctx;
 	s_output_fn = output_fn;
 }
 
@@ -116,4 +133,39 @@ void LOG_WriteDec(log_level_t level, const char *tag, const char *prefix, int32_
 	 out_str((prefix != 0) ? prefix : "");
 	 out_str(num_buf);
 	 out_str("\r\n");
+}
+
+void LOG_WriteHex(log_level_t level, const char *tag, const char *prefix, uint32_t value) {
+    char num_buf[11];  // "0x" + 8字元 + '\0'
+
+    if ((level == LOG_LEVEL_OFF) || (level > s_level)) {
+        return;
+    }
+
+    u32_to_hex_str(value, num_buf);
+
+    write_prefix(level, tag);
+    out_str((prefix != 0) ? prefix : "");
+    out_str(num_buf);
+    out_str("\r\n");
+}
+
+void LOG_Raw(const char *str){
+	out_str(str);
+}
+
+
+void LOG_U32ToHexStr(uint32_t value, char *buf){
+	u32_to_hex_str(value, buf);
+    out_str(buf);
+}
+
+void LOG_I32ToDecStr(int32_t value, char *buf){
+	i32_to_dec_str(value, buf);
+    out_str(buf);
+}
+
+void LOG_U32ToDecStr(uint32_t value, char *buf){
+	u32_to_dec_str(value, buf);
+    out_str(buf);
 }

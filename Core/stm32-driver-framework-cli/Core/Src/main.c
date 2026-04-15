@@ -106,7 +106,6 @@ int main(void)
   {
     /* USER CODE END WHILE */
 	//App_MainLoop();
-	LOG_INFO("APP","Good.");
 	HAL_Delay(1000);
     /* USER CODE BEGIN 3 */
   }

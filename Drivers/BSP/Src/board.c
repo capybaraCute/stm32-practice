@@ -1,11 +1,38 @@
+#include <bsp_usart.h>
 #include "board.h"
-#include "bsp_uart.h"
 #include "main.h"
 #include "log.h"
+#include "bsp_i2c.h"
+#include "bsp_config.h"
 
-extern UART_HandleTypeDef huart1;
+
+static void log_uart_adapter(void* ctx, const char* data, uint16_t len)
+{
+	bsp_usart_t usart = *(bsp_usart_t*) ctx;
+    BSP_USART_Write(usart, (const uint8_t*)data, len);
+}
+
 
 void Board_Init(void){
-	BSP_UART_Init(&huart1);
-	BSP_UART_WriteString("Board init done.\r\n");
+#if BSP_USE_UART1
+	BSP_USART_Init(BSP_USART_1);
+#endif
+#if BSP_USE_UART2
+	BSP_USART_Init(BSP_USART_2);
+#endif
+#if BSP_USE_UART3
+	BSP_USART_Init(BSP_USART_3);
+#endif
+#if BSP_USE_I2C1
+	BSP_I2C_Init(BSP_I2C_1);
+#endif
+#if BSP_USE_I2C2
+	BSP_I2C_Init(BSP_I2C_2);
+#endif
+#if BSP_LOG_PORT_USART1
+	static bsp_usart_t s_log_usart = BSP_USART_1;
+	LOG_Init(&s_log_usart, log_uart_adapter);
+#endif
+	LOG_SetLevel(LOG_LEVEL_DEBUG);
+    LOG_Raw("Board init done.\r\n");
 }

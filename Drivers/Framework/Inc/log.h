@@ -15,14 +15,19 @@ typedef enum
     LOG_LEVEL_DEBUG
 } log_level_t;
 
-typedef void (*log_output_fn_t)(const char *data, uint16_t len);
+typedef void (*log_output_fn_t)(void *ctx, const char *data, uint16_t len);
 
-void LOG_Init(log_output_fn_t output_fn);
+void LOG_Init(void* ctx, log_output_fn_t output_fn);
 void LOG_SetLevel(log_level_t level);
 log_level_t LOG_GetLevel(void);
 
 void LOG_Write(log_level_t level, const char *tag, const char *msg);
 void LOG_WriteDec(log_level_t level, const char *tag, const char *prefix, int32_t value);
+void LOG_WriteHex(log_level_t level, const char *tag, const char *prefix, uint32_t value);
+void LOG_Raw(const char *str);
+void LOG_U32ToHexStr(uint32_t value, char *buf);
+void LOG_I32ToDecStr(int32_t value, char *buf);
+void LOG_U32ToDecStr(uint32_t value, char *buf);
 
 
 #define LOG_ERROR(tag, msg)         LOG_Write(LOG_LEVEL_ERROR, tag, msg)
@@ -34,6 +39,13 @@ void LOG_WriteDec(log_level_t level, const char *tag, const char *prefix, int32_
 #define LOG_WARN_DEC(tag, p, v)     LOG_WriteDec(LOG_LEVEL_WARN,  tag, p, v)
 #define LOG_INFO_DEC(tag, p, v)     LOG_WriteDec(LOG_LEVEL_INFO,  tag, p, v)
 #define LOG_DEBUG_DEC(tag, p, v)    LOG_WriteDec(LOG_LEVEL_DEBUG, tag, p, v)
+
+#define LOG_ERROR_HEX(tag, p, v)    LOG_WriteHex(LOG_LEVEL_ERROR, tag, p, v)
+#define LOG_WARN_HEX(tag, p, v)     LOG_WriteHex(LOG_LEVEL_WARN,  tag, p, v)
+#define LOG_INFO_HEX(tag, p, v)     LOG_WriteHex(LOG_LEVEL_INFO,  tag, p, v)
+#define LOG_DEBUG_HEX(tag, p, v)    LOG_WriteHex(LOG_LEVEL_DEBUG, tag, p, v)
+
+
 
 
 #ifdef __cplusplus
