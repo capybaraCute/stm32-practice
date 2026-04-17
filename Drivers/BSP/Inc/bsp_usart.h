@@ -9,6 +9,7 @@ extern "C" {
 #include <stdint.h>
 #include <stddef.h>
 #include "bsp_common.h"
+#include "bsp_config.h"
 
 
 typedef enum {

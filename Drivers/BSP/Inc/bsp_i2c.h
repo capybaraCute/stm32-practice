@@ -27,6 +27,8 @@ extern I2C_HandleTypeDef hi2c2;
 
 bsp_status_t BSP_I2C_Init(bsp_i2c_t i2c);
 bsp_status_t BSP_I2C_IsDeviceReady(bsp_i2c_t i2c, uint8_t addr_7bit, uint32_t trials, uint32_t timeout);
+bsp_status_t BSP_I2C_Recover(bsp_i2c_t i2c);
+uint32_t BSP_I2C_GetLastError(bsp_i2c_t i2c);
 
 #ifdef __cplusplus
 }

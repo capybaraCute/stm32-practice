@@ -1,4 +1,4 @@
-#include <bsp_usart.h>
+#include "bsp_usart.h"
 #include "board.h"
 #include "main.h"
 #include "log.h"
@@ -14,13 +14,13 @@ static void log_uart_adapter(void* ctx, const char* data, uint16_t len)
 
 
 void Board_Init(void){
-#if BSP_USE_UART1
+#if BSP_USE_USART1
 	BSP_USART_Init(BSP_USART_1);
 #endif
-#if BSP_USE_UART2
+#if BSP_USE_USART2
 	BSP_USART_Init(BSP_USART_2);
 #endif
-#if BSP_USE_UART3
+#if BSP_USE_USART3
 	BSP_USART_Init(BSP_USART_3);
 #endif
 #if BSP_USE_I2C1
